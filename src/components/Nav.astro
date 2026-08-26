@@ -57,7 +57,7 @@ const isCurrentPage = (href: string) => {
 	<div class="flex items-center justify-between gap-2 px-6 py-6 md:px-10 md:py-8 lg:px-20">
 		<a
 			href="/"
-			class="site-title flex items-center gap-2 text-nav font-semibold text-ink no-underline hover:no-underline"
+			class="flex items-center gap-2 text-nav font-semibold text-ink no-underline hover:no-underline"
 		>
 			<Icon icon="terminal-window" color="var(--accent)" size="1.5em" />
 			Alvaro Abarca
@@ -71,7 +71,7 @@ const isCurrentPage = (href: string) => {
 						<a
 							aria-current={isCurrentPage(href) ? 'page' : null}
 							class:list={[
-								'link inline-block px-3 py-2 text-nav font-semibold text-ink no-underline transition-colors hover:text-muted hover:no-underline',
+								'inline-block px-3 py-2 text-nav font-semibold text-ink no-underline transition-colors hover:text-muted hover:no-underline',
 								{ 'font-bold': isCurrentPage(href) },
 							]}
 							href={href}
@@ -90,7 +90,7 @@ const isCurrentPage = (href: string) => {
 					iconLinks.map(({ href, icon, label }) => (
 						<a
 							href={href}
-							class="social flex p-1.5 text-muted no-underline transition-colors hover:text-ink hover:no-underline"
+							class="flex p-1.5 text-muted no-underline transition-colors hover:text-ink hover:no-underline"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -107,7 +107,7 @@ const isCurrentPage = (href: string) => {
 		<menu-button class="md:hidden">
 			<template>
 				<button
-					class="menu-button flex rounded-micro border border-border bg-surface p-2 text-ink"
+					class="flex rounded-micro border border-border bg-surface p-2 text-ink"
 					aria-expanded="false"
 				>
 					<span class="sr-only">Menu</span>
@@ -125,7 +125,7 @@ const isCurrentPage = (href: string) => {
 					<li>
 						<a
 							aria-current={isCurrentPage(href) ? 'page' : null}
-							class="link text-nav font-semibold text-ink no-underline"
+							class="text-nav font-semibold text-ink no-underline"
 							href={href}
 							data-astro-prefetch
 						>
@@ -138,7 +138,7 @@ const isCurrentPage = (href: string) => {
 	</noscript>
 
 	<!-- Mobile menu content -->
-	<div id="menu-content" hidden class="md:hidden">
+	<div id="menu-content" hidden class="absolute inset-x-0 md:hidden">
 		<ul class="flex list-none flex-col gap-4 border-b border-border bg-surface px-8 py-8">
 			{
 				textLinks.map(({ label, href }) => (
@@ -146,7 +146,7 @@ const isCurrentPage = (href: string) => {
 						<a
 							aria-current={isCurrentPage(href) ? 'page' : null}
 							class:list={[
-								'link text-nav font-semibold text-ink no-underline hover:text-muted hover:no-underline',
+								'text-nav font-semibold text-ink no-underline hover:text-muted hover:no-underline',
 								{ 'font-bold': isCurrentPage(href) },
 							]}
 							href={href}
@@ -165,7 +165,7 @@ const isCurrentPage = (href: string) => {
 					iconLinks.map(({ href, icon, label }) => (
 						<a
 							href={href}
-							class="social flex p-2 text-muted no-underline transition-colors hover:text-ink hover:no-underline"
+							class="flex p-2 text-muted no-underline transition-colors hover:text-ink hover:no-underline"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -190,7 +190,6 @@ const isCurrentPage = (href: string) => {
 
 			const menu = document.getElementById('menu-content')!;
 			menu.hidden = true;
-			menu.classList.add('menu-content');
 
 			const setExpanded = (expand: boolean) => {
 				btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
@@ -213,17 +212,3 @@ const isCurrentPage = (href: string) => {
 		customElements.define('menu-button', MenuButton);
 	}
 </script>
-
-<style>
-	.menu-content {
-		position: absolute;
-		left: 0;
-		right: 0;
-	}
-
-	@media (min-width: 48em) {
-		#menu-content {
-			display: none !important;
-		}
-	}
-</style>

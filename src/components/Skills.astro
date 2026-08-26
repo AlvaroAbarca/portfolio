@@ -3,9 +3,9 @@ import Icon from './Icon.astro';
 ---
 
 <section
-	class="skills grid grid-cols-1 gap-8 rounded-card border border-border bg-surface p-6 shadow-card md:grid-cols-3 md:gap-10 md:p-10"
+	class="grid grid-cols-1 gap-8 rounded-card border border-border bg-surface p-6 shadow-card md:grid-cols-3 md:gap-10 md:p-10"
 >
-	<div class="stack gap-2 md:gap-4">
+	<div class="flex flex-col gap-2 md:gap-4">
 		<Icon icon="terminal-window" color="var(--accent)" size="2.5rem" />
 		<h3 class="text-card font-bold leading-[1.27] tracking-[-0.25px] text-ink">Full Stack</h3>
 		<p class="text-body text-muted">
@@ -14,7 +14,7 @@ import Icon from './Icon.astro';
 			seamless user experiences and efficient solutions.
 		</p>
 	</div>
-	<div class="stack gap-2 md:gap-4">
+	<div class="flex flex-col gap-2 md:gap-4">
 		<Icon icon="trophy" color="var(--accent)" size="2.5rem" />
 		<h3 class="text-card font-bold leading-[1.27] tracking-[-0.25px] text-ink">
 			Cross-Functional Team Player
@@ -24,7 +24,7 @@ import Icon from './Icon.astro';
 			execution with business goals and user experience.
 		</p>
 	</div>
-	<div class="stack gap-2 md:gap-4">
+	<div class="flex flex-col gap-2 md:gap-4">
 		<Icon icon="strategy" color="var(--accent)" size="2.5rem" />
 		<h3 class="text-card font-bold leading-[1.27] tracking-[-0.25px] text-ink">
 			Solutions-Driven Strategist

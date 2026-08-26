@@ -28,29 +28,29 @@ const { Content } = await render(entry);
 	<div class="flex flex-col gap-12 md:gap-20">
 		<div class="flex flex-col gap-10 md:gap-15">
 			<header class="border-b border-border pb-10">
-				<div class="wrapper flex flex-col gap-2">
+				<div class="mx-auto flex w-full max-w-content flex-col gap-2 px-6">
 					<a
-						class="back-link mb-2 hidden items-center gap-1 self-start text-link no-underline underline-offset-4 hover:underline md:inline-flex"
+						class="mb-2 hidden items-center gap-1 self-start text-link no-underline underline-offset-4 hover:underline md:inline-flex"
 						href="/work/"
 					>
 						<Icon icon="arrow-left" /> Work
 					</a>
 					<Hero title={entry.data.title} align="start">
 						<div
-							class="details flex flex-col items-center justify-between gap-6 p-2 md:flex-row md:gap-10"
+							class="flex flex-col items-center justify-between gap-6 p-2 md:flex-row md:gap-10"
 						>
-							<div class="tags flex flex-wrap gap-2">
+							<div class="flex flex-wrap gap-2">
 								{entry.data.tags.map((t) => <Pill>{t}</Pill>)}
 							</div>
-							<p class="description max-w-[54ch] text-body-lg text-muted">
+							<p class="max-w-[54ch] text-body-lg text-muted">
 								{entry.data.description}
 							</p>
 						</div>
 					</Hero>
 				</div>
 			</header>
-			<main class="wrapper">
-				<div class="content mx-auto flex max-w-[65ch] flex-col gap-10">
+			<main class="mx-auto w-full max-w-content px-6">
+				<div class="mx-auto flex max-w-[65ch] flex-col gap-10">
 					{
 						entry.data.img && (
 							<img
@@ -60,7 +60,7 @@ const { Content } = await render(entry);
 							/>
 						)
 					}
-					<div class="prose content space-y-4 text-ink [&_a]:text-link [&_a]:underline-offset-4 hover:[&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-border [&_blockquote]:pl-6 [&_blockquote]:text-body-lg [&_blockquote]:font-semibold [&_blockquote]:text-ink [&_h1]:my-6 [&_h2]:my-6 [&_h3]:my-6 [&_h4]:my-6 [&_h5]:my-6 [&_img]:rounded-card [&_img]:border [&_img]:border-border [&_img]:shadow-card">
+					<div class="space-y-4 text-ink [&_a]:text-link [&_a]:underline-offset-4 hover:[&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-border [&_blockquote]:pl-6 [&_blockquote]:text-body-lg [&_blockquote]:font-semibold [&_blockquote]:text-ink [&_h1]:my-6 [&_h2]:my-6 [&_h3]:my-6 [&_h4]:my-6 [&_h5]:my-6 [&_img]:rounded-card [&_img]:border [&_img]:border-border [&_img]:shadow-card">
 						<Content />
 					</div>
 				</div>
