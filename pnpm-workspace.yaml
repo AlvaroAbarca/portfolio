@@ -1,0 +1,11 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+ignoredBuiltDependencies:
+  - esbuild
+minimumReleaseAgeExclude:
+  - '@astrojs/cloudflare@14.2.5'
+  - astro@7.2.7
+onlyBuiltDependencies:
+  - workerd

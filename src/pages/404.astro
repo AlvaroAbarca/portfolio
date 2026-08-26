@@ -4,5 +4,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+	<div class="wrapper flex flex-col items-center gap-6 py-16 text-center">
+		<Hero title="Page Not Found" tagline="Not found" />
+		<a
+			href="/"
+			class="text-nav font-semibold text-ink no-underline underline-offset-4 hover:underline"
+		>
+			Back home
+		</a>
+	</div>
 </BaseLayout>

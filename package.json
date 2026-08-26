@@ -9,12 +9,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/cloudflare": "^12.5.3",
-    "astro": "^5.7.13",
-    "typescript": "^5.7.2"
+    "@astrojs/check": "0.9.10",
+    "@astrojs/cloudflare": "14.2.5",
+    "@astrojs/mdx": "^7.0.8",
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "7.2.7",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@types/node": "^22.15.21"
+    "@types/node": "^22.19.7"
   }
 }

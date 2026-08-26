@@ -1,120 +1,132 @@
-/* Global variables */
+@import "tailwindcss";
+
+/* Dark mode via existing .theme-dark class on <html> */
+@custom-variant dark (&:where(.theme-dark, .theme-dark *));
+
+/* Semantic color tokens that flip with theme */
 :root {
-	/* Colors */
-	--gray-0: #090b11;
-	--gray-50: #141925;
-	--gray-100: #283044;
-	--gray-200: #3d4663;
-	--gray-300: #505d84;
-	--gray-400: #6474a2;
-	--gray-500: #8490b5;
-	--gray-600: #a3acc8;
-	--gray-700: #c3cadb;
-	--gray-800: #e3e6ee;
-	--gray-900: #f3f4f7;
-	--gray-999-basis: 0, 0%, 100%;
-	--gray-999_40: hsla(var(--gray-999-basis), 0.4);
-	--gray-999: #ffffff;
-
-	--accent-light: #c561f6;
-	--accent-regular: #7611a6;
-	--accent-dark: #1c0056;
-	--accent-overlay: hsla(280, 89%, 67%, 0.33);
-	--accent-subtle-overlay: var(--accent-overlay);
-	--accent-text-over: var(--gray-999);
-
-	--link-color: var(--accent-regular);
-
-	/* Gradients */
-	--gradient-stop-1: var(--accent-light);
-	--gradient-stop-2: var(--accent-regular);
-	--gradient-stop-3: var(--accent-dark);
-	--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 150%);
-	--gradient-accent: linear-gradient(
-		150deg,
-		var(--gradient-stop-1),
-		var(--gradient-stop-2),
-		var(--gradient-stop-3)
-	);
-	--gradient-accent-orange: linear-gradient(
-		150deg,
-		#ca7879,
-		var(--accent-regular),
-		var(--accent-dark)
-	);
-	--gradient-stroke: linear-gradient(180deg, var(--gray-900), var(--gray-700));
-
-	/* Shadows */
-	--shadow-sm: 0px 6px 3px rgba(9, 11, 17, 0.01), 0px 4px 2px rgba(9, 11, 17, 0.01),
-		0px 2px 2px rgba(9, 11, 17, 0.02), 0px 0px 1px rgba(9, 11, 17, 0.03);
-	--shadow-md: 0px 28px 11px rgba(9, 11, 17, 0.01), 0px 16px 10px rgba(9, 11, 17, 0.03),
-		0px 7px 7px rgba(9, 11, 17, 0.05), 0px 2px 4px rgba(9, 11, 17, 0.06);
-	--shadow-lg: 0px 62px 25px rgba(9, 11, 17, 0.01), 0px 35px 21px rgba(9, 11, 17, 0.05),
-		0px 16px 16px rgba(9, 11, 17, 0.1), 0px 4px 9px rgba(9, 11, 17, 0.12);
-
-	/* Text Sizes */
-	--text-sm: 0.875rem;
-	--text-base: 1rem;
-	--text-md: 1.125rem;
-	--text-lg: 1.25rem;
-	--text-xl: 1.625rem;
-	--text-2xl: 2.125rem;
-	--text-3xl: 2.625rem;
-	--text-4xl: 3.5rem;
-	--text-5xl: 4.5rem;
-
-	/* Fonts */
-	--font-system: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
-		Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-	--font-body: 'Public Sans', var(--font-system);
-	--font-brand: Rubik, var(--font-system);
-
-	/* Transitions */
+	--surface: #ffffff;
+	--surface-alt: #f6f5f4;
+	--ink: rgba(0, 0, 0, 0.95);
+	--muted: #615d59;
+	--subtle: #a39e98;
+	--accent: #0075de;
+	--accent-active: #005bab;
+	--link: #0075de;
+	--focus: #097fe8;
+	--badge-bg: #f2f9ff;
+	--badge-text: #097fe8;
+	--border: rgba(0, 0, 0, 0.1);
+	--navy: #213183;
+	--input-border: #dddddd;
 	--theme-transition: 0.2s ease-in-out;
 }
 
 :root.theme-dark {
-	--gray-0: #ffffff;
-	--gray-50: #f3f4f7;
-	--gray-100: #e3e6ee;
-	--gray-200: #c3cadb;
-	--gray-300: #a3acc8;
-	--gray-400: #8490b5;
-	--gray-500: #6474a2;
-	--gray-600: #505d84;
-	--gray-700: #3d4663;
-	--gray-800: #283044;
-	--gray-900: #141925;
-	--gray-999-basis: 225, 31%, 5%;
-	--gray-999: #090b11;
-
-	--accent-light: #1c0056;
-	--accent-regular: #7611a6;
-	--accent-dark: #c561f6;
-	--accent-overlay: hsla(280, 89%, 67%, 0.33);
-	--accent-subtle-overlay: hsla(281, 81%, 36%, 0.33);
-	--accent-text-over: var(--gray-0);
-
-	--link-color: var(--accent-dark);
-
-	--gradient-stop-1: #4c11c6;
-	--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 81%);
-	--gradient-accent-orange: linear-gradient(
-		150deg,
-		#ca7879,
-		var(--accent-regular),
-		var(--accent-light)
-	);
-	--gradient-stroke: linear-gradient(180deg, var(--gray-600), var(--gray-800));
-
-	--shadow-sm: 0px 6px 3px rgba(255, 255, 255, 0.01), 0px 4px 2px rgba(255, 255, 255, 0.01),
-		0px 2px 2px rgba(255, 255, 255, 0.02), 0px 0px 1px rgba(255, 255, 255, 0.03);
-	--shadow-md: 0px 28px 11px rgba(255, 255, 255, 0.01), 0px 16px 10px rgba(255, 255, 255, 0.03),
-		0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
-	--shadow-lg: 0px 62px 25px rgba(255, 255, 255, 0.01), 0px 35px 21px rgba(255, 255, 255, 0.05),
-		0px 16px 16px rgba(255, 255, 255, 0.1), 0px 4px 9px rgba(255, 255, 255, 0.12);
+	--surface: #31302e;
+	--surface-alt: #3a3835;
+	--ink: rgba(255, 255, 255, 0.95);
+	--muted: #a39e98;
+	--subtle: #615d59;
+	--accent: #0075de;
+	--accent-active: #005bab;
+	--link: #62aef0;
+	--focus: #62aef0;
+	--badge-bg: rgba(33, 49, 131, 0.35);
+	--badge-text: #62aef0;
+	--border: rgba(255, 255, 255, 0.1);
+	--navy: #213183;
+	--input-border: rgba(255, 255, 255, 0.15);
 }
 
+@theme inline {
+	/* Colors — reference :root vars so dark theme flips automatically */
+	--color-surface: var(--surface);
+	--color-surface-alt: var(--surface-alt);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-subtle: var(--subtle);
+	--color-accent: var(--accent);
+	--color-accent-active: var(--accent-active);
+	--color-link: var(--link);
+	--color-focus: var(--focus);
+	--color-badge-bg: var(--badge-bg);
+	--color-badge-text: var(--badge-text);
+	--color-border: var(--border);
+	--color-navy: var(--navy);
+	--color-input-border: var(--input-border);
+
+	/* Typography — Inter with Notion-like scale */
+	--font-sans:
+		Inter, -apple-system, system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial,
+		"Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+
+	--text-badge: 0.75rem;
+	--text-badge--line-height: 1.33;
+	--text-badge--letter-spacing: 0.125px;
+
+	--text-caption: 0.875rem;
+	--text-caption--line-height: 1.43;
+
+	--text-nav: 0.9375rem;
+	--text-nav--line-height: 1.33;
+
+	--text-body: 1rem;
+	--text-body--line-height: 1.5;
+
+	--text-body-lg: 1.25rem;
+	--text-body-lg--line-height: 1.4;
+	--text-body-lg--letter-spacing: -0.125px;
+
+	--text-card: 1.375rem;
+	--text-card--line-height: 1.27;
+	--text-card--letter-spacing: -0.25px;
+
+	--text-subheading: 1.625rem;
+	--text-subheading--line-height: 1.23;
+	--text-subheading--letter-spacing: -0.625px;
+
+	--text-subheading-lg: 2.5rem;
+	--text-subheading-lg--line-height: 1.5;
+
+	--text-heading: 3rem;
+	--text-heading--line-height: 1;
+	--text-heading--letter-spacing: -1.5px;
+
+	--text-display-sm: 2.5rem;
+	--text-display-sm--line-height: 1.04;
+	--text-display-sm--letter-spacing: -0.625px;
+
+	--text-display-md: 3.375rem;
+	--text-display-md--line-height: 1.04;
+	--text-display-md--letter-spacing: -1.875px;
+
+	--text-display: 4rem;
+	--text-display--line-height: 1;
+	--text-display--letter-spacing: -2.125px;
+
+	/* Shadows — multi-layer, max opacity 0.05 */
+	--shadow-card:
+		rgba(0, 0, 0, 0.04) 0px 4px 18px, rgba(0, 0, 0, 0.027) 0px 2.025px 7.84688px,
+		rgba(0, 0, 0, 0.02) 0px 0.8px 2.925px, rgba(0, 0, 0, 0.01) 0px 0.175px 1.04062px;
+	--shadow-deep:
+		rgba(0, 0, 0, 0.01) 0px 1px 3px, rgba(0, 0, 0, 0.02) 0px 3px 7px,
+		rgba(0, 0, 0, 0.02) 0px 7px 15px, rgba(0, 0, 0, 0.04) 0px 14px 28px,
+		rgba(0, 0, 0, 0.05) 0px 23px 52px;
+
+	/* Border radius */
+	--radius-micro: 4px;
+	--radius-subtle: 5px;
+	--radius-standard: 8px;
+	--radius-card: 12px;
+	--radius-featured: 16px;
+	--radius-pill: 9999px;
+
+	/* Container */
+	--container-content: 75rem; /* 1200px */
+}
+
+/* Base reset & typography */
 html,
 body {
 	min-height: 100%;
@@ -122,11 +134,13 @@ body {
 }
 
 body {
-	background-color: var(--gray-999);
-	color: var(--gray-200);
-	font-family: var(--font-body);
+	background-color: var(--surface);
+	color: var(--ink);
+	font-family: var(--font-sans);
 	-webkit-font-smoothing: antialiased;
 	line-height: 1.5;
+	font-size: 1rem;
+	font-weight: 400;
 }
 
 *,
@@ -142,7 +156,12 @@ img {
 }
 
 a {
-	color: var(--link-color);
+	color: var(--link);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
 }
 
 h1,
@@ -150,34 +169,76 @@ h2,
 h3,
 h4,
 h5 {
-	line-height: 1.1;
-	font-family: var(--font-brand);
-	font-weight: 600;
-	color: var(--gray-100);
+	font-family: var(--font-sans);
+	font-weight: 700;
+	color: var(--ink);
+	font-feature-settings: "lnum", "locl";
 }
 
 h1 {
-	font-size: var(--text-5xl);
+	font-size: 1.625rem;
+	line-height: 1.23;
+	letter-spacing: -0.625px;
 }
 
 h2 {
-	font-size: var(--text-4xl);
+	font-size: 1.625rem;
+	line-height: 1.23;
+	letter-spacing: -0.625px;
 }
 
 h3 {
-	font-size: var(--text-3xl);
+	font-size: 1.375rem;
+	line-height: 1.27;
+	letter-spacing: -0.25px;
 }
 
 h4 {
-	font-size: var(--text-2xl);
+	font-size: 1.375rem;
+	line-height: 1.27;
+	letter-spacing: -0.25px;
 }
 
 h5 {
-	font-size: var(--text-xl);
+	font-size: 1.25rem;
+	line-height: 1.4;
+	letter-spacing: -0.125px;
 }
 
-/* Utilities */
+@media (min-width: 48em) {
+	h1 {
+		font-size: 2.5rem;
+		line-height: 1.04;
+		letter-spacing: -0.625px;
+	}
 
+	h2 {
+		font-size: 2.5rem;
+		line-height: 1.5;
+		letter-spacing: normal;
+	}
+}
+
+@media (min-width: 64em) {
+	h1 {
+		font-size: 4rem;
+		line-height: 1;
+		letter-spacing: -2.125px;
+	}
+
+	h2 {
+		font-size: 3rem;
+		line-height: 1;
+		letter-spacing: -1.5px;
+	}
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+/* Accessibility */
 .sr-only {
 	position: absolute;
 	width: 1px;
@@ -190,9 +251,10 @@ h5 {
 	border-width: 0;
 }
 
+/* Layout helpers */
 .wrapper {
 	width: 100%;
-	max-width: 83rem;
+	max-width: 75rem;
 	margin-inline: auto;
 	padding-inline: 1.5rem;
 }
@@ -220,12 +282,6 @@ h5 {
 .gap-20 {
 	gap: 5rem;
 }
-.gap-30 {
-	gap: 7.5rem;
-}
-.gap-48 {
-	gap: 12rem;
-}
 
 @media (min-width: 50em) {
 	.lg\:gap-2 {
@@ -245,11 +301,5 @@ h5 {
 	}
 	.lg\:gap-20 {
 		gap: 5rem;
-	}
-	.lg\:gap-30 {
-		gap: 7.5rem;
-	}
-	.lg\:gap-48 {
-		gap: 12rem;
 	}
 }

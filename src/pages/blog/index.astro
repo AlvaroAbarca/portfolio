@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+import BlogPreview from '../../components/BlogPreview.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import Hero from '../../components/Hero.astro';
+
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<div class="flex flex-col gap-12 md:gap-20">
+		<main class="wrapper flex flex-col gap-8">
+			<Hero
+				title="Blog"
+				tagline="Notes on building software, learning in public, and shipping useful things."
+				align="start"
+			/>
+			<ul class="flex list-none flex-col gap-4 p-0">
+				{
+					posts.map((post) => (
+						<li>
+							<BlogPreview post={post} />
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<ContactCTA />
+	</div>
+</BaseLayout>

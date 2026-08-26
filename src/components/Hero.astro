@@ -8,47 +8,33 @@ interface Props {
 const { align = 'center', tagline, title } = Astro.props;
 ---
 
-<div class:list={['hero stack gap-4', align]}>
+<div
+	class:list={[
+		'hero stack gap-4 font-sans',
+		align === 'center' ? 'text-center' : 'text-center md:text-start',
+	]}
+>
 	<div class="stack gap-2">
-		<h1 class="title">{title}</h1>
-		{tagline && <p class="tagline">{tagline}</p>}
+		<h1
+			class:list={[
+				'title text-subheading font-bold tracking-[-0.625px] text-ink md:text-display-sm md:tracking-[-0.625px] lg:text-display lg:tracking-[-2.125px]',
+				align === 'center' ? 'mx-auto max-w-[37ch]' : 'mx-auto max-w-[37ch] md:mx-0',
+			]}
+		>
+			{title}
+		</h1>
+		{
+			tagline && (
+				<p
+					class:list={[
+						'tagline text-body-lg font-semibold tracking-[-0.125px] text-muted',
+						align === 'center' ? 'mx-auto max-w-[37ch]' : 'mx-auto max-w-[37ch] md:mx-0',
+					]}
+				>
+					{tagline}
+				</p>
+			)
+		}
 	</div>
 	<slot />
 </div>
-
-<style>
-	.hero {
-		font-size: var(--text-lg);
-		text-align: center;
-	}
-
-	.title,
-	.tagline {
-		max-width: 37ch;
-		margin-inline: auto;
-	}
-
-	.title {
-		font-size: var(--text-3xl);
-		color: var(--gray-0);
-	}
-
-	@media (min-width: 50em) {
-		.hero {
-			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
-		}
-
-		.title {
-			font-size: var(--text-5xl);
-		}
-	}
-</style>

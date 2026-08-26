@@ -1,77 +1,48 @@
 ---
-import Icon from "./Icon.astro";
+import Icon from './Icon.astro';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer>
-    <div class="group">
-        <p>
-            Designed & Developed in Portland with <a href="https://astro.build/"
-                >Astro</a
-            >
-            <Icon icon="rocket-launch" size="1.2em" />
-        </p>
-        <p>&copy; {currentYear} Alvaro Abarca</p>
-    </div>
-    <p class="socials">
-        <a href="https://www.linkedin.com/in/alvaro-abarca/"> LinkedIn</a>
-        <a href="https://github.com/AlvaroAbarca"> GitHub</a>
-        <a href="https://twitter.com/AlvaroAbarcaDev"> Twitter</a>
-        <a href="https://medium.com/@alvarore"> Medium</a>
-    </p>
+<footer
+	class="mt-auto flex flex-col gap-8 px-8 py-12 text-center text-caption text-muted md:flex-row md:justify-between md:px-20 md:py-10"
+>
+	<div class="group flex flex-col gap-2 md:flex-row md:flex-wrap md:gap-4">
+		<p>
+			Designed & Developed in Portland with{' '}
+			<a
+				href="https://astro.build/"
+				class="text-muted underline-offset-4 hover:underline"
+			>
+				Astro
+			</a>
+			<Icon icon="rocket-launch" size="1.2em" />
+		</p>
+		<p>&copy; {currentYear} Alvaro Abarca</p>
+	</div>
+	<p class="socials flex flex-wrap justify-center gap-4 md:justify-end">
+		<a
+			href="https://www.linkedin.com/in/alvaro-abarca/"
+			class="text-muted underline-offset-4 hover:underline"
+		>
+			LinkedIn
+		</a>
+		<a
+			href="https://github.com/AlvaroAbarca"
+			class="text-muted underline-offset-4 hover:underline"
+		>
+			GitHub
+		</a>
+		<a
+			href="https://twitter.com/AlvaroAbarcaDev"
+			class="text-muted underline-offset-4 hover:underline"
+		>
+			Twitter
+		</a>
+		<a
+			href="https://medium.com/@alvarore"
+			class="text-muted underline-offset-4 hover:underline"
+		>
+			Medium
+		</a>
+	</p>
 </footer>
-<style>
-    footer {
-        display: flex;
-        flex-direction: column;
-        gap: 3rem;
-        margin-top: auto;
-        padding: 3rem 2rem 3rem;
-        text-align: center;
-        color: var(--gray-400);
-        font-size: var(--text-sm);
-    }
-
-    footer a {
-        color: var(--gray-400);
-        text-decoration: 1px solid underline transparent;
-        text-underline-offset: 0.25em;
-        transition: text-decoration-color var(--theme-transition);
-    }
-
-    footer a:hover,
-    footer a:focus {
-        text-decoration-color: currentColor;
-    }
-
-    .group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .socials {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    @media (min-width: 50em) {
-        footer {
-            flex-direction: row;
-            justify-content: space-between;
-            padding: 2.5rem 5rem;
-        }
-
-        .group {
-            flex-direction: row;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .socials {
-            justify-content: flex-end;
-        }
-    }
-</style>
