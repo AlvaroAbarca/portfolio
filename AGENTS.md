@@ -120,9 +120,9 @@ Design tokens live in `src/styles/global.css` via Tailwind v4 `@theme inline` an
 - Accent: `bg-accent` / `text-accent` (`#0075de` Notion Blue) — the only saturated core UI color
 - Borders: `border-border` (`1px solid rgba(0,0,0,0.1)` whisper borders)
 - Shadows: `shadow-card`, `shadow-deep` (multi-layer, opacity ≤ 0.05)
-- Radii: `rounded-micro` (4px), `rounded-card` (12px), `rounded-featured` (16px), `rounded-pill`
+- Radii: `rounded-micro` (4px), `rounded-standard` (8px), `rounded-card` (12px), `rounded-pill`
 - Typography: Inter (`font-sans`), weights 400/500/600/700
-- Container: `.wrapper` max-width 1200px (`75rem`)
+- Container: `max-w-content` (75rem / 1200px) with `mx-auto px-6`
 
 **Dark theme:** Toggle adds `theme-dark` on `<html>`. Tailwind `dark:` variant is wired to `.theme-dark`. Semantic tokens (`--surface`, `--ink`, etc.) flip automatically.
 

@@ -16,7 +16,7 @@ const posts = (await getCollection('blog')).sort(
 
 <BaseLayout title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<div class="flex flex-col gap-12 md:gap-20">
-		<main class="wrapper flex flex-col gap-8">
+		<main class="mx-auto flex w-full max-w-content flex-col gap-8 px-6">
 			<Hero
 				title="Blog"
 				tagline="Notes on building software, learning in public, and shipping useful things."

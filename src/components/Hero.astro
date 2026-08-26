@@ -10,14 +10,14 @@ const { align = 'center', tagline, title } = Astro.props;
 
 <div
 	class:list={[
-		'hero stack gap-4 font-sans',
+		'flex flex-col gap-4 font-sans',
 		align === 'center' ? 'text-center' : 'text-center md:text-start',
 	]}
 >
-	<div class="stack gap-2">
+	<div class="flex flex-col gap-2">
 		<h1
 			class:list={[
-				'title text-subheading font-bold tracking-[-0.625px] text-ink md:text-display-sm md:tracking-[-0.625px] lg:text-display lg:tracking-[-2.125px]',
+				'text-subheading font-bold tracking-[-0.625px] text-ink md:text-display-sm md:tracking-[-0.625px] lg:text-display lg:tracking-[-2.125px]',
 				align === 'center' ? 'mx-auto max-w-[37ch]' : 'mx-auto max-w-[37ch] md:mx-0',
 			]}
 		>
@@ -27,7 +27,7 @@ const { align = 'center', tagline, title } = Astro.props;
 			tagline && (
 				<p
 					class:list={[
-						'tagline text-body-lg font-semibold tracking-[-0.125px] text-muted',
+						'text-body-lg font-semibold tracking-[-0.125px] text-muted',
 						align === 'center' ? 'mx-auto max-w-[37ch]' : 'mx-auto max-w-[37ch] md:mx-0',
 					]}
 				>

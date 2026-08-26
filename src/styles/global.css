@@ -17,8 +17,6 @@
 	--badge-bg: #f2f9ff;
 	--badge-text: #097fe8;
 	--border: rgba(0, 0, 0, 0.1);
-	--navy: #213183;
-	--input-border: #dddddd;
 	--theme-transition: 0.2s ease-in-out;
 }
 
@@ -35,8 +33,6 @@
 	--badge-bg: rgba(33, 49, 131, 0.35);
 	--badge-text: #62aef0;
 	--border: rgba(255, 255, 255, 0.1);
-	--navy: #213183;
-	--input-border: rgba(255, 255, 255, 0.15);
 }
 
 @theme inline {
@@ -53,8 +49,6 @@
 	--color-badge-bg: var(--badge-bg);
 	--color-badge-text: var(--badge-text);
 	--color-border: var(--border);
-	--color-navy: var(--navy);
-	--color-input-border: var(--input-border);
 
 	/* Typography — Inter with Notion-like scale */
 	--font-sans:
@@ -97,10 +91,6 @@
 	--text-display-sm--line-height: 1.04;
 	--text-display-sm--letter-spacing: -0.625px;
 
-	--text-display-md: 3.375rem;
-	--text-display-md--line-height: 1.04;
-	--text-display-md--letter-spacing: -1.875px;
-
 	--text-display: 4rem;
 	--text-display--line-height: 1;
 	--text-display--letter-spacing: -2.125px;
@@ -116,10 +106,8 @@
 
 	/* Border radius */
 	--radius-micro: 4px;
-	--radius-subtle: 5px;
 	--radius-standard: 8px;
 	--radius-card: 12px;
-	--radius-featured: 16px;
 	--radius-pill: 9999px;
 
 	/* Container */
@@ -155,151 +143,87 @@ img {
 	height: auto;
 }
 
-a {
-	color: var(--link);
-	text-decoration: none;
-}
+@layer base {
+	a {
+		color: var(--link);
+		text-decoration: none;
+	}
 
-a:hover {
-	text-decoration: underline;
-}
+	a:hover {
+		text-decoration: underline;
+	}
 
-h1,
-h2,
-h3,
-h4,
-h5 {
-	font-family: var(--font-sans);
-	font-weight: 700;
-	color: var(--ink);
-	font-feature-settings: "lnum", "locl";
-}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5 {
+		font-family: var(--font-sans);
+		font-weight: 700;
+		color: var(--ink);
+		font-feature-settings: "lnum", "locl";
+	}
 
-h1 {
-	font-size: 1.625rem;
-	line-height: 1.23;
-	letter-spacing: -0.625px;
-}
-
-h2 {
-	font-size: 1.625rem;
-	line-height: 1.23;
-	letter-spacing: -0.625px;
-}
-
-h3 {
-	font-size: 1.375rem;
-	line-height: 1.27;
-	letter-spacing: -0.25px;
-}
-
-h4 {
-	font-size: 1.375rem;
-	line-height: 1.27;
-	letter-spacing: -0.25px;
-}
-
-h5 {
-	font-size: 1.25rem;
-	line-height: 1.4;
-	letter-spacing: -0.125px;
-}
-
-@media (min-width: 48em) {
 	h1 {
-		font-size: 2.5rem;
-		line-height: 1.04;
+		font-size: 1.625rem;
+		line-height: 1.23;
 		letter-spacing: -0.625px;
 	}
 
 	h2 {
-		font-size: 2.5rem;
-		line-height: 1.5;
-		letter-spacing: normal;
-	}
-}
-
-@media (min-width: 64em) {
-	h1 {
-		font-size: 4rem;
-		line-height: 1;
-		letter-spacing: -2.125px;
+		font-size: 1.625rem;
+		line-height: 1.23;
+		letter-spacing: -0.625px;
 	}
 
-	h2 {
-		font-size: 3rem;
-		line-height: 1;
-		letter-spacing: -1.5px;
+	h3 {
+		font-size: 1.375rem;
+		line-height: 1.27;
+		letter-spacing: -0.25px;
+	}
+
+	h4 {
+		font-size: 1.375rem;
+		line-height: 1.27;
+		letter-spacing: -0.25px;
+	}
+
+	h5 {
+		font-size: 1.25rem;
+		line-height: 1.4;
+		letter-spacing: -0.125px;
+	}
+
+	@media (min-width: 48em) {
+		h1 {
+			font-size: 2.5rem;
+			line-height: 1.04;
+			letter-spacing: -0.625px;
+		}
+
+		h2 {
+			font-size: 2.5rem;
+			line-height: 1.5;
+			letter-spacing: normal;
+		}
+	}
+
+	@media (min-width: 64em) {
+		h1 {
+			font-size: 4rem;
+			line-height: 1;
+			letter-spacing: -2.125px;
+		}
+
+		h2 {
+			font-size: 3rem;
+			line-height: 1;
+			letter-spacing: -1.5px;
+		}
 	}
 }
 
 :focus-visible {
 	outline: 2px solid var(--focus);
 	outline-offset: 2px;
-}
-
-/* Accessibility */
-.sr-only {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border-width: 0;
-}
-
-/* Layout helpers */
-.wrapper {
-	width: 100%;
-	max-width: 75rem;
-	margin-inline: auto;
-	padding-inline: 1.5rem;
-}
-
-.stack {
-	display: flex;
-	flex-direction: column;
-}
-
-.gap-2 {
-	gap: 0.5rem;
-}
-.gap-4 {
-	gap: 1rem;
-}
-.gap-8 {
-	gap: 2rem;
-}
-.gap-10 {
-	gap: 2.5rem;
-}
-.gap-15 {
-	gap: 3.75rem;
-}
-.gap-20 {
-	gap: 5rem;
-}
-
-@media (min-width: 50em) {
-	.lg\:gap-2 {
-		gap: 0.5rem;
-	}
-	.lg\:gap-4 {
-		gap: 1rem;
-	}
-	.lg\:gap-8 {
-		gap: 2rem;
-	}
-	.lg\:gap-10 {
-		gap: 2.5rem;
-	}
-	.lg\:gap-15 {
-		gap: 3.75rem;
-	}
-	.lg\:gap-20 {
-		gap: 5rem;
-	}
 }
